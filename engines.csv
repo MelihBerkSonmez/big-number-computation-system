@@ -1,0 +1,7 @@
+engine_id,engine_name,algorithm_type,max_digit_limit
+201,SlideCore-S,SLIDING_BLOCK,10
+202,SlideCore-XL,SLIDING_BLOCK,50
+203,ClassicCore-S,GRADE_SCHOOL,10
+204,ClassicCore-XL,GRADE_SCHOOL,50
+205,SlideCore-M,SLIDING_BLOCK,15
+206,ClassicCore-M,GRADE_SCHOOL,15
