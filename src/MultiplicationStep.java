@@ -1,5 +1,5 @@
-package scr;
-import scr.enums.PaddingDirection;
+package src;
+import src.enums.PaddingDirection;
 
 // Stores one intermediate row as display text and as a numeric value.
 public class MultiplicationStep {

@@ -1,4 +1,4 @@
-package scr;
+package src;
 
 // Our group number is 23
 

@@ -1,4 +1,4 @@
-package scr.enums;
+package src.enums;
 
 public enum PaddingDirection {
     NONE,

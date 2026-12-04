@@ -1,6 +1,6 @@
-package scr;
+package src;
 import java.util.ArrayList;
-import scr.enums.AlgorithmType;
+import src.enums.AlgorithmType;
 
 /**
  * Each concrete multiplier must implement generateSteps, multiply, and

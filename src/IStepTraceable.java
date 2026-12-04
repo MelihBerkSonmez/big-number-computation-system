@@ -1,4 +1,4 @@
-package scr;
+package src;
 import java.util.ArrayList;
 
 // Returns the formatted intermediate rows and final product.
