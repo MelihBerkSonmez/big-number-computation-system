@@ -31,7 +31,7 @@ public abstract class AbstractMultiplier implements IStepTraceable {
     public AlgorithmType getAlgorithmType(){return algorithmType;}
     public int getMaxDigitLimit(){return maxDigitLimit;}
 
-    public ArrayList<MultiplicationStep> getSteps(){return new ArrayList<>(lastSteps);} 
+    public ArrayList<MultiplicationStep> getSteps(){return new ArrayList<>(lastSteps);}
 
     protected void setLastSteps(ArrayList<MultiplicationStep> steps){
         lastSteps = new ArrayList<>(steps);
@@ -41,11 +41,10 @@ public abstract class AbstractMultiplier implements IStepTraceable {
     protected abstract ArrayList<MultiplicationStep> generateSteps(BigNaturalNumber first, BigNaturalNumber second);
 
     public BigNaturalNumber sumSteps(ArrayList<MultiplicationStep> steps){
-    BigNaturalNumber result = new BigNaturalNumber("0");
-
-    for (MultiplicationStep step: steps) {
-        result = result.add(step.getValue());
-    }
-    return result;
+        BigNaturalNumber result = new BigNaturalNumber("0");
+        for(MultiplicationStep step: steps) {
+            result = result.add(step.getValue());
+        }
+        return result;
     }
 }

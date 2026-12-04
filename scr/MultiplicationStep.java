@@ -1,7 +1,6 @@
 package scr;
 import scr.enums.PaddingDirection;
 
-// string ve value nasıl alınacak
 public class MultiplicationStep {
 
     private final int stepNumber; //adım sayısı astronomik olursa tür değiştirilebilir
@@ -13,10 +12,10 @@ public class MultiplicationStep {
     private final BigNaturalNumber value;
 
     public MultiplicationStep(int stepNumber, int leftZeros, int rightZeros, int singleDigitBlockCount, String formattedString, BigNaturalNumber value){
-        if (leftZeros > 0 && rightZeros > 0){this.paddingDirection = PaddingDirection.BOTH_SIDES;}
-        else if (leftZeros > 0 && rightZeros == 0){this.paddingDirection = PaddingDirection.LEFT_ONLY;}
-        else if (rightZeros > 0 && leftZeros == 0){this.paddingDirection = PaddingDirection.RIGHT_ONLY;}
-        else if (leftZeros == 0 && rightZeros == 0){this.paddingDirection = PaddingDirection.NONE;}
+        if(leftZeros > 0 && rightZeros > 0){this.paddingDirection = PaddingDirection.BOTH_SIDES;}
+        else if(leftZeros > 0 && rightZeros == 0){this.paddingDirection = PaddingDirection.LEFT_ONLY;}
+        else if(rightZeros > 0 && leftZeros == 0){this.paddingDirection = PaddingDirection.RIGHT_ONLY;}
+        else if(leftZeros == 0 && rightZeros == 0){this.paddingDirection = PaddingDirection.NONE;}
         else{throw new IllegalArgumentException("Padding zero counts cannot be negative.");}
 
         this.stepNumber = stepNumber;
@@ -33,5 +32,5 @@ public class MultiplicationStep {
     public PaddingDirection getPaddingDirection(){return paddingDirection;}
     public int getSingleDigitBlockCount(){return singleDigitBlockCount;}
     public String getFormattedString(){return formattedString;}
-    public BigNaturalNumber getValue(){return value;}//zaten immutable
+    public BigNaturalNumber getValue(){return value;}
 }
