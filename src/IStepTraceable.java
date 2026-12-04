@@ -1,4 +1,4 @@
-package scr;
+package src;
 import java.util.ArrayList;
 
 public interface IStepTraceable {

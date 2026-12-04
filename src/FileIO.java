@@ -1,9 +1,10 @@
-package scr;
+package src;
 
 import java.util.Scanner;
 import java.io.FileNotFoundException;
 import java.io.File;
 import java.util.ArrayList;
+import src.enums.*;
 
 public class FileIO {
 

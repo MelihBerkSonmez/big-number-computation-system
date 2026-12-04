@@ -1,4 +1,4 @@
-package scr;
+package src;
 
 public class BigNaturalNumber {
     private final int[] digits;

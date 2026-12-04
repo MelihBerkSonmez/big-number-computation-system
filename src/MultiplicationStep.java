@@ -1,5 +1,5 @@
-package scr;
-import scr.enums.PaddingDirection;
+package src;
+import src.enums.PaddingDirection;
 
 // string ve value nasıl alınacak
 public class MultiplicationStep {
