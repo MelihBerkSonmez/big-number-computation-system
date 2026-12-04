@@ -1,0 +1,6 @@
+package scr;
+
+public enum RecordStatus {
+    COMPLETED,
+    VERIFIED
+}

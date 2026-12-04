@@ -1,0 +1,153 @@
+
+package scr;
+
+import java.util.ArrayList;
+
+public class Query {
+
+    private ArrayList<ComputationRecord> records;
+
+    public Query(ArrayList<ComputationRecord> records) {
+        this.records = new ArrayList<>(records);
+    }
+
+    //getComputedProduct() and getRecordId() are proposed getter names and needs update
+    //Q1
+    public ComputationRecord findLargestProduct() {
+
+        if (records.isEmpty()) {
+          return null;
+        }
+
+        ComputationRecord largest = records.get(0);
+
+        for (int i = 1; i < records.size(); i++) {
+
+            ComputationRecord current = records.get(i);
+
+            int comparison = current.getComputedProduct().compareTo(largest.getComputedProduct());
+
+            if (comparison > 0) {
+             largest = current;
+            }
+            else if (comparison == 0 && current.getRecordId() < largest.getRecordId()) {
+             largest = current;
+            }
+        }
+
+     return largest;
+    }
+
+    //Q2
+    public ComputationRecord findMostStepIntensive() {
+
+        if (records.isEmpty()) {
+         return null;
+        }
+
+        ComputationRecord mostSteps = records.get(0);
+
+        for (int i = 1; i < records.size(); i++) {
+
+            ComputationRecord current = records.get(i);
+
+            int currentSteps = current.getSteps().size();
+            int maximumSteps = mostSteps.getSteps().size();
+
+            if (currentSteps > maximumSteps) {
+             mostSteps = current;
+            }
+            else if (currentSteps == maximumSteps && current.getRecordId() < mostSteps.getRecordId()) {
+             mostSteps = current;
+            }
+        }
+
+     return mostSteps;
+    }
+
+    /* Q3 
+    getEngine() getAlgorithmType() getSteps() getLeftZeros() getRightZeros() getSingleDigitBlockCount() needs check
+    "*/
+    public void printSlidingBlockAuditTotals() {
+
+    int totalLeftZeros = 0;
+    int totalRightZeros = 0;
+    int totalSingleDigitBlocks = 0;
+
+    for (ComputationRecord record : records) {
+
+        if (record.getEngine().getAlgorithmType()== AlgorithmType.SLIDING_BLOCK) {
+
+            for (MultiplicationStep step : record.getSteps()) {
+
+                totalLeftZeros += step.getLeftZeros();
+
+                totalRightZeros += step.getRightZeros();
+
+                totalSingleDigitBlocks += step.getSingleDigitBlockCount();
+            }
+        }
+    }
+
+    System.out.println("Q3: Left Zeros: " + totalLeftZeros +" | Right Zeros: " + totalRightZeros +
+        " | Single-Digit Blocks: " + totalSingleDigitBlocks);
+    }
+
+    // Q4
+    
+    public void printAlgorithmSummary() {
+
+        int slidingBlockCount = 0;
+        int slidingBlockSteps = 0;
+        int gradeSchoolCount = 0;
+        int gradeSchoolSteps = 0;
+
+        for (ComputationRecord record : records) {
+
+            int steps = record.getSteps().size();
+
+            if (record.getEngine().getAlgorithmType() == AlgorithmType.SLIDING_BLOCK) {
+                slidingBlockCount++;
+               slidingBlockSteps += steps;
+            }
+            else if (record.getEngine().getAlgorithmType() == AlgorithmType.GRADE_SCHOOL) {
+             gradeSchoolCount++;
+             gradeSchoolSteps += steps;
+            }
+        }
+
+        System.out.println(  "Q4: SLIDING_BLOCK: " + slidingBlockCount + " records (" + slidingBlockSteps + " steps) | " +
+         "GRADE_SCHOOL: " + gradeSchoolCount + " records (" + gradeSchoolSteps + " steps)");
+    }
+
+
+    // Execute and print Q1-Q4
+    
+    public void executeQueries() {
+
+        System.out.println("========== QUERIES ==========");
+
+        // Q1
+        ComputationRecord largest = findLargestProduct();
+
+        if (largest != null) {
+          System.out.println( "Q1: Record #" + largest.getRecordId() + " | " + largest.getEngine().getName() +
+            " | " + largest.getEngine().getAlgorithmType() +" | " + largest.getComputedProduct());
+        }
+
+        // Q2
+        ComputationRecord mostSteps = findMostStepIntensive();
+
+        if (mostSteps != null) {
+            System.out.println("Q2: Record #" + mostSteps.getRecordId() + " | " + mostSteps.getEngine().getName() +
+            " | " + mostSteps.getEngine().getAlgorithmType() +" | " + mostSteps.getSteps().size() + " steps" );
+    }
+
+    // Q3
+    printSlidingBlockAuditTotals();
+
+    // Q4
+    printAlgorithmSummary();
+}
+
+}

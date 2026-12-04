@@ -1,0 +1,205 @@
+
+package scr;
+
+import java.util.ArrayList;
+
+public class SlidingBlockMultiplier extends AbstractMultiplier {
+
+    // Stores the intermediate multiplication steps.
+    // TODO: Confirm the exact step storage mechanism
+    // with MultiplicationStep and AbstractMultiplier.
+    private ArrayList<MultiplicationStep> steps;
+
+    // Constructor
+    // TODO: Adjust parameters according to AbstractMultiplier.
+    public SlidingBlockMultiplier(
+            int engineId,
+            String engineName,
+            int maxDigitLimit) {
+
+        super(engineId, engineName,
+              AlgorithmType.SLIDING_BLOCK, maxDigitLimit);
+
+        steps = new ArrayList<>();
+    }
+
+    // Main multiplication method
+    // TODO: Adjust return type and parameters to match
+    // AbstractMultiplier's abstract multiply method.
+    public BigNaturalNumber multiply(
+            BigNaturalNumber first,
+            BigNaturalNumber second) {
+
+        int x = first.getLength();
+        int y = second.getLength();
+
+        // Total number of intermediate steps
+        int totalSteps = x + y - 1;
+
+        // Reset previous steps
+        steps.clear();
+
+        // Initialize final result
+        BigNaturalNumber result = new BigNaturalNumber("0");
+
+        // Process every sliding alignment
+        for (int s = 0; s < totalSteps; s++) {
+
+            StringBuilder blocks = new StringBuilder();
+
+            int singleDigitBlocks = 0;
+
+            // ----------------------------------
+            // STEP 1: DIGIT ALIGNMENT
+            // ----------------------------------
+
+            for (int i = 0; i < x; i++) {
+
+                int j = y - 1 - s + i;
+
+                // Check whether the digits are aligned
+                if (j >= 0 && j < y) {
+
+                    int digit1 = first.getDigit(i);
+                    int digit2 = second.getDigit(j);
+
+                    // ----------------------------------
+                    // STEP 2: TWO-DIGIT BLOCK CREATION
+                    // ----------------------------------
+
+                    int product = digit1 * digit2;
+
+                    // Products from 0 to 9 need a leading zero
+                    if (product < 10) {
+
+                        blocks.append('0');
+                        singleDigitBlocks++;
+
+                    }
+
+                    // Append the product
+                    blocks.append(product);
+                }
+            }
+
+            // ----------------------------------
+            // STEP 3: ZERO PADDING
+            // ----------------------------------
+
+            int leftZeros = Math.max(0, s - y + 1);
+
+            int rightZeros;
+
+            if (s < x - 1) {
+                rightZeros = x - s - 1;
+            } else {
+                rightZeros = s - x + 1;
+            }
+
+            // ----------------------------------
+            // STEP 4: PADDING DIRECTION
+            // ----------------------------------
+
+            PaddingDirection direction;
+
+            if (leftZeros == 0 && rightZeros == 0) {
+
+                direction = PaddingDirection.NONE;
+
+            } else if (leftZeros > 0 && rightZeros == 0) {
+
+                direction = PaddingDirection.LEFT_ONLY;
+
+            } else if (leftZeros == 0 && rightZeros > 0) {
+
+                direction = PaddingDirection.RIGHT_ONLY;
+
+            } else {
+
+                direction = PaddingDirection.BOTH_SIDES;
+            }
+
+            // ----------------------------------
+            // STEP 5: CONSTRUCT K STRING
+            // ----------------------------------
+
+            StringBuilder kString = new StringBuilder();
+
+            // Add zeros to the left
+            for (int i = 0; i < leftZeros; i++) {
+                kString.append('0');
+            }
+
+            // Add multiplication blocks
+            kString.append(blocks);
+
+            // Add zeros to the right
+            for (int i = 0; i < rightZeros; i++) {
+                kString.append('0');
+            }
+
+            // ----------------------------------
+            // STEP 6: CREATE BIG NATURAL NUMBER
+            // ----------------------------------
+
+            BigNaturalNumber k =
+                    new BigNaturalNumber(kString.toString());
+
+            // ----------------------------------
+            // STEP 7: STORE MULTIPLICATION STEP
+            // ----------------------------------
+
+            // TODO: Create MultiplicationStep using the
+            // actual constructor provided by your teammate.
+            //
+            // Required information:
+            // - Step number (s + 1)
+            // - leftZeros
+            // - rightZeros
+            // - direction
+            // - singleDigitBlocks
+            // - kString
+            // - k
+            //
+            // TODO:
+            // MultiplicationStep step = new MultiplicationStep(...);
+            // steps.add(step);
+
+            // ----------------------------------
+            // STEP 8: FINAL SUMMATION
+            // ----------------------------------
+
+            result = result.add(k);
+        }
+
+        return result;
+    }
+
+    // ----------------------------------
+    // STEP 9: ACCESS INTERMEDIATE STEPS
+    // ----------------------------------
+
+    // TODO: Implement the method required by
+    // IStepTraceable / AbstractMultiplier to expose
+    // or return the multiplication trace.
+    //
+    // Do not return the mutable internal ArrayList directly.
+    //
+    // Example approach once signatures are confirmed:
+    // return new ArrayList<>(steps);
+
+    // ----------------------------------
+    // STEP 10: TRACE FORMATTING
+    // ----------------------------------
+
+    // TODO: Implement the trace formatting methods
+    // required by IStepTraceable.
+    //
+    // The trace should display:
+    // - Every k value
+    // - PaddingDirection
+    // - Left zeros
+    // - Right zeros
+    // - Final k summation and result
+
+}
