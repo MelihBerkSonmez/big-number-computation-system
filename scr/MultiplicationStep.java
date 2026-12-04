@@ -1,9 +1,10 @@
 package scr;
 import scr.enums.PaddingDirection;
 
+// Stores one intermediate row as display text and as a numeric value.
 public class MultiplicationStep {
 
-    private final int stepNumber; //adım sayısı astronomik olursa tür değiştirilebilir
+    private final int stepNumber; 
     private final int leftZeros;
     private final int rightZeros;
     private final PaddingDirection paddingDirection;
@@ -12,6 +13,7 @@ public class MultiplicationStep {
     private final BigNaturalNumber value;
 
     public MultiplicationStep(int stepNumber, int leftZeros, int rightZeros, int singleDigitBlockCount, String formattedString, BigNaturalNumber value){
+        // Determine the direction from the padding counts supplied by the multiplier.
         if(leftZeros > 0 && rightZeros > 0){this.paddingDirection = PaddingDirection.BOTH_SIDES;}
         else if(leftZeros > 0 && rightZeros == 0){this.paddingDirection = PaddingDirection.LEFT_ONLY;}
         else if(rightZeros > 0 && leftZeros == 0){this.paddingDirection = PaddingDirection.RIGHT_ONLY;}

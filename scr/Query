@@ -131,7 +131,7 @@ public class Query {
         ComputationRecord largest = findLargestProduct();
 
         if (largest != null) {
-          System.out.println( "Q1: Record #" + largest.getRecordId() + " | " + largest.getEngine().getName() +
+          System.out.println( "Q1: Record #" + largest.getRecordId() + " | " + largest.getEngine().getEngineName() +
             " | " + largest.getEngine().getAlgorithmType() +" | " + largest.getComputedProduct());
         }
 
@@ -139,7 +139,7 @@ public class Query {
         ComputationRecord mostSteps = findMostStepIntensive();
 
         if (mostSteps != null) {
-            System.out.println("Q2: Record #" + mostSteps.getRecordId() + " | " + mostSteps.getEngine().getName() +
+            System.out.println("Q2: Record #" + mostSteps.getRecordId() + " | " + mostSteps.getEngine().getEngineName() +
             " | " + mostSteps.getEngine().getAlgorithmType() +" | " + mostSteps.getSteps().size() + " steps" );
     }
 

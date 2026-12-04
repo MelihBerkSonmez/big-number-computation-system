@@ -8,6 +8,7 @@ public class GradeSchoolMultiplier extends AbstractMultiplier {
         super(engineId, engineName, AlgorithmType.GRADE_SCHOOL, maxDigitLimit);
     }
 
+    // Stores the intermediate rows and returns their sum.
     @Override
     public BigNaturalNumber multiply(BigNaturalNumber first, BigNaturalNumber second){
         ArrayList<MultiplicationStep> steps = generateSteps(first, second);
@@ -15,6 +16,7 @@ public class GradeSchoolMultiplier extends AbstractMultiplier {
         return sumSteps(steps);
     }
 
+    // Builds one shifted partial product per digit of the second operand, from right to left.
     @Override 
     protected ArrayList<MultiplicationStep> generateSteps(BigNaturalNumber first, BigNaturalNumber second){
         ArrayList<MultiplicationStep> steps = new ArrayList<>(second.getLength());
@@ -45,6 +47,7 @@ public class GradeSchoolMultiplier extends AbstractMultiplier {
         return steps;
     }
 
+    // Formats the supplied rows and product without rerunning the multiplication.
     @Override
     public String formatTrace(ArrayList<MultiplicationStep> steps, BigNaturalNumber product){
         StringBuilder trace = new StringBuilder();
