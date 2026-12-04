@@ -1,0 +1,135 @@
+
+package scr;
+
+import java.util.ArrayList;
+
+public class ComputationRecord {
+
+    private final int recordId;
+
+    // TODO: Confirm AbstractMultiplier getters and class structure.
+    private final AbstractMultiplier engine;
+
+    // TODO: Confirm Operand class implementation.
+    private final Operand firstOperand;
+    private final Operand secondOperand;
+
+    private final BigNaturalNumber computedProduct;
+
+    // Stores all intermediate multiplication steps.
+    private final ArrayList<MultiplicationStep> steps;
+
+    // Audit metrics
+    private int totalLeftZeros;
+    private int totalRightZeros;
+    private int totalSingleDigitBlocks;
+
+    // Record status
+    private RecordStatus status;
+
+
+    public ComputationRecord(int recordId,AbstractMultiplier engine,Operand firstOperand,Operand secondOperand,
+            BigNaturalNumber computedProduct,ArrayList<MultiplicationStep> steps) {
+
+        this.recordId = recordId;
+
+        this.engine = engine;
+
+        this.firstOperand = firstOperand;
+        this.secondOperand = secondOperand;
+
+        // Create a copy to protect the original object.
+        this.computedProduct = new BigNaturalNumber(computedProduct);
+
+        // Copy the ArrayList to protect its structure.
+        this.steps = new ArrayList<>(steps);
+
+        // Every successful computation starts as COMPLETED.
+        this.status = RecordStatus.COMPLETED;
+
+        // Calculate audit metrics from intermediate steps.
+        calculateAuditMetrics();
+    }
+
+
+    private void calculateAuditMetrics() {
+
+        totalLeftZeros = 0;
+        totalRightZeros = 0;
+        totalSingleDigitBlocks = 0;
+
+        // Visit every intermediate multiplication step.
+        for (MultiplicationStep step : steps) {
+
+            // Add the left padding zeros.
+            totalLeftZeros += step.getLeftZeros();
+
+            // Add the right padding zeros.
+            totalRightZeros += step.getRightZeros();
+
+            // Add the number of single-digit blocks.
+            totalSingleDigitBlocks +=step.getSingleDigitBlockCount();
+        }
+    }
+
+
+    public int getRecordId() {
+        return recordId;
+    }
+
+    public AbstractMultiplier getEngine() {
+        return engine;
+    }
+
+    public Operand getFirstOperand() {
+        return firstOperand;
+    }
+
+    public Operand getSecondOperand() {
+        return secondOperand;
+    }
+
+    public BigNaturalNumber getComputedProduct() {
+        return new BigNaturalNumber(computedProduct);
+    }
+
+    public ArrayList<MultiplicationStep> getSteps() {
+
+        // Return a copy instead of the original ArrayList.
+        return new ArrayList<>(steps);
+    }
+
+    public int getTotalLeftZeros() {
+        return totalLeftZeros;
+    }
+
+    public int getTotalRightZeros() {
+        return totalRightZeros;
+    }
+
+    public int getTotalSingleDigitBlocks() {
+        return totalSingleDigitBlocks;
+    }
+
+    public RecordStatus getStatus() {
+        return status;
+    }
+
+
+
+    public void markAsVerified() {
+
+        // Only successfully completed records can be verified.
+        if (status == RecordStatus.COMPLETED) {
+            status = RecordStatus.VERIFIED;
+        }
+    }
+
+
+    @Override
+    public String toString() {
+
+        return "Record #" + recordId +" | Product: " + computedProduct +" | Status: " + status;
+    }
+
+}
