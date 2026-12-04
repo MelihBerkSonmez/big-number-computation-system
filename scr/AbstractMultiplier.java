@@ -1,0 +1,51 @@
+package scr;
+import java.util.ArrayList;
+import scr.enums.AlgorithmType;
+
+/**
+ * Each concrete multiplier must implement generateSteps, multiply, and
+ * formatTrace (from IStepTraceable).
+ *
+ * In multiply, generate the steps once, store them with setLastSteps,
+ * and return their sum using sumSteps. Use the provided steps and product
+ * in formatTrace without recalculating them.
+ */
+public abstract class AbstractMultiplier implements IStepTraceable {
+
+    private final int engineId;
+    private final String engineName;
+    private final AlgorithmType algorithmType;
+    private final int maxDigitLimit;
+    private ArrayList<MultiplicationStep> lastSteps;
+
+    public AbstractMultiplier(int engineId, String engineName, AlgorithmType algorithmType, int maxDigitLimit){
+        this.engineId = engineId;
+        this.engineName = engineName;
+        this.algorithmType = algorithmType;
+        this.maxDigitLimit = maxDigitLimit;
+        lastSteps = new ArrayList<>(0);
+    }
+
+    public int getEngineId(){return engineId;}
+    public String getEngineName(){return engineName;}
+    public AlgorithmType getAlgorithmType(){return algorithmType;}
+    public int getMaxDigitLimit(){return maxDigitLimit;}
+
+    public ArrayList<MultiplicationStep> getSteps(){return new ArrayList<>(lastSteps);} 
+
+    protected void setLastSteps(ArrayList<MultiplicationStep> steps){
+        lastSteps = new ArrayList<>(steps);
+    }
+
+    public abstract BigNaturalNumber multiply(BigNaturalNumber first, BigNaturalNumber second);
+    protected abstract ArrayList<MultiplicationStep> generateSteps(BigNaturalNumber first, BigNaturalNumber second);
+
+    public BigNaturalNumber sumSteps(ArrayList<MultiplicationStep> steps){
+    BigNaturalNumber result = new BigNaturalNumber("0");
+
+    for (MultiplicationStep step: steps) {
+        result = result.add(step.getValue());
+    }
+    return result;
+    }
+}
