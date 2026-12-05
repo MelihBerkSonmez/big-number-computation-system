@@ -22,7 +22,7 @@ public class SlidingBlockMultiplier extends AbstractMultiplier {
     }
 
     @Override
-    protected ArrayList<MultiplicationStep> generateSteps(BigNaturalNumber first, BigNaturalNumber second) {
+    public ArrayList<MultiplicationStep> generateSteps(BigNaturalNumber first, BigNaturalNumber second) {
         int x = first.getLength();
         int y = second.getLength();
         int totalSteps = x + y - 1;

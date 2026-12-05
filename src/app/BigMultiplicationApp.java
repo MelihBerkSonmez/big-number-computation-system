@@ -18,17 +18,18 @@ public class BigMultiplicationApp {
         String enginesFilePath = Paths.get("engines.csv").toFile().toString();
         String operandsFilePath = Paths.get("operands.csv").toFile().toString();
 
-        ArrayList<AbstractMultiplier> engines = fileIO.loadMultipliers(enginesFilePath);
-        ArrayList<Operand> operands = fileIO.loadOperands(operandsFilePath);
+        ArrayList<AbstractMultiplier> engines1 = fileIO.loadMultipliers(enginesFilePath);
+        ArrayList<Operand> operands1 = fileIO.loadOperands(operandsFilePath);
 
         //Phase 1
-        MultiplicationSystem multiplicationSystem = new MultiplicationSystem(operands, engines, null);
+        MultiplicationSystem multiplicationSystem = new MultiplicationSystem(operands1, engines1, null);
 
         multiplicationSystem.printSystemInformation();
         multiplicationSystem.executeCommonOperations();
 
         Query query = new Query(multiplicationSystem.getRecords());
         query.executeQueries();
+
 
         //Phase 2
         int groupNumber = 23;
@@ -43,7 +44,9 @@ public class BigMultiplicationApp {
             default -> null;
         };
 
-        MultiplicationSystem groupSpecificMultiplicationSystem = new system.MultiplicationSystem(operands, engines, policy);
+        ArrayList<AbstractMultiplier> engines2 = fileIO.loadMultipliers(enginesFilePath);
+        ArrayList<Operand> operands2 = fileIO.loadOperands(operandsFilePath);
+        MultiplicationSystem groupSpecificMultiplicationSystem = new MultiplicationSystem(operands2, engines2, policy);
         groupSpecificMultiplicationSystem.executeGroupSpecificRule(groupNumber);
 
     }

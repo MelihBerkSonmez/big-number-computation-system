@@ -43,7 +43,7 @@ public abstract class AbstractMultiplier implements IStepTraceable {
     }
 
     public abstract BigNaturalNumber multiply(BigNaturalNumber first, BigNaturalNumber second);
-    protected abstract ArrayList<MultiplicationStep> generateSteps(BigNaturalNumber first, BigNaturalNumber second);
+    public abstract ArrayList<MultiplicationStep> generateSteps(BigNaturalNumber first, BigNaturalNumber second);
 
     // Adds the numeric values of the intermediate rows.
     public BigNaturalNumber sumSteps(ArrayList<MultiplicationStep> steps){

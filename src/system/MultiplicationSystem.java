@@ -146,7 +146,6 @@ public class MultiplicationSystem {
             return MultiplicationResult.failure(FailureReason.DIGIT_LIMIT_EXCEEDED);
         }
 
-        BigNaturalNumber product = engine.multiply(a, b);
         ArrayList<MultiplicationStep> steps = engine.getSteps();
 
         //Will work if executionPolicy is not null
@@ -154,6 +153,8 @@ public class MultiplicationSystem {
         if (policyFailure != null) {
             return MultiplicationResult.failure(policyFailure);
         }
+
+        BigNaturalNumber product = engine.multiply(a, b);
 
         ComputationRecord record = new ComputationRecord(records.size() + 1, engine, first, second, product, steps);
         records.add(record);
@@ -208,6 +209,7 @@ public class MultiplicationSystem {
     //I'm using Generic classes to overcome the boilerplate code.
     //I already got a similar course called SE116 from Izmir University of Economics
     //So I know we did not learn generic classes, but I do know them.
+    //TODO: Fix shallow copy, make deep-copy!
     private static <E> ArrayList<E> cloneArrayList(ArrayList<E> arrayList) {
         ArrayList<E> cloneArrayList = new ArrayList<>();
 

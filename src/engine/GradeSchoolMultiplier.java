@@ -20,7 +20,7 @@ public class GradeSchoolMultiplier extends AbstractMultiplier {
 
     // Builds one shifted partial product per digit of the second operand, from right to left.
     @Override 
-    protected ArrayList<MultiplicationStep> generateSteps(BigNaturalNumber first, BigNaturalNumber second){
+    public ArrayList<MultiplicationStep> generateSteps(BigNaturalNumber first, BigNaturalNumber second){
         ArrayList<MultiplicationStep> steps = new ArrayList<>(second.getLength());
         int stepNumber = 1;
 
@@ -54,7 +54,7 @@ public class GradeSchoolMultiplier extends AbstractMultiplier {
     public String formatTrace(ArrayList<MultiplicationStep> steps, BigNaturalNumber product){
         StringBuilder trace = new StringBuilder();
         for(MultiplicationStep step : steps) {
-            trace.append("  k").append(step.getStepNumber())
+            trace.append(" k").append(step.getStepNumber())
                 .append(": ").append(step.getFormattedString())
                 .append(" (Pad: ").append(step.getPaddingDirection())
                 .append(", L:").append(step.getLeftZeros())
