@@ -146,7 +146,7 @@ public class MultiplicationSystem {
             return MultiplicationResult.failure(FailureReason.DIGIT_LIMIT_EXCEEDED);
         }
 
-        ArrayList<MultiplicationStep> steps = engine.getSteps();
+        ArrayList<MultiplicationStep> steps = engine.generateSteps(a, b);
 
         //Will work if executionPolicy is not null
         FailureReason policyFailure = checkPolicy(engine, first, second, steps);
@@ -154,11 +154,10 @@ public class MultiplicationSystem {
             return MultiplicationResult.failure(policyFailure);
         }
 
-        BigNaturalNumber product = engine.multiply(a, b);
+        BigNaturalNumber product = engine.sumSteps(steps);
 
         ComputationRecord record = new ComputationRecord(records.size() + 1, engine, first, second, product, steps);
         records.add(record);
-
         return MultiplicationResult.success(record);
     }
 
