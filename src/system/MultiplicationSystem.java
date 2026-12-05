@@ -16,15 +16,15 @@ public class MultiplicationSystem {
 
     public MultiplicationSystem(ArrayList<Operand> operands, ArrayList<AbstractMultiplier> engines, ExecutionPolicy executionPolicy) {
 
-        this.operands = cloneArrayList(operands);
-        this.engines = cloneArrayList(engines);
+        this.operands = cloneOperands(operands);
+        this.engines = cloneEngines(engines);
         this.records = new ArrayList<>(); //initialize here
         this.executionPolicy = executionPolicy;
     }
 
     //Need a getter for records
     public ArrayList<ComputationRecord> getRecords() {
-        return cloneArrayList(records);
+        return new ArrayList<>(records); //shallow copy is fine for the query
     }
 
     public void printSystemInformation() {
@@ -205,20 +205,24 @@ public class MultiplicationSystem {
                 + (failure == null ? "SUCCESS | MATCH" : "FAILED | " + failure));
     }
 
-    //I'm using Generic classes to overcome the boilerplate code.
-    //I already got a similar course called SE116 from Izmir University of Economics
-    //So I know we did not learn generic classes, but I do know them.
-    //TODO: Fix shallow copy, make deep-copy!
-    private static <E> ArrayList<E> cloneArrayList(ArrayList<E> arrayList) {
-        ArrayList<E> cloneArrayList = new ArrayList<>();
-
-        for (E element : arrayList) {
-            if (element == null) {continue;}
-
-            cloneArrayList.add(element);
+    private static ArrayList<Operand> cloneOperands(ArrayList<Operand> source) {
+        ArrayList<Operand> copy = new ArrayList<>();
+        for (Operand operand : source) {
+            if (operand != null) {
+                copy.add(new Operand(operand));
+            }
         }
+        return copy;
+    }
 
-        return cloneArrayList;
+    private static ArrayList<AbstractMultiplier> cloneEngines(ArrayList<AbstractMultiplier> source) {
+        ArrayList<AbstractMultiplier> copy = new ArrayList<>();
+        for (AbstractMultiplier engine : source) {
+            if (engine != null) {
+                copy.add(engine.clone());
+            }
+        }
+        return copy;
     }
 
     //And lastly group specific rule

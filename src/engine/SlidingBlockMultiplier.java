@@ -80,4 +80,9 @@ public class SlidingBlockMultiplier extends AbstractMultiplier {
         }
         return trace.append(" Result: ").append(product).toString();
     }
+
+    @Override
+    public AbstractMultiplier clone() {
+        return new SlidingBlockMultiplier(getEngineId(), getEngineName(), getMaxDigitLimit());
+    }
 }

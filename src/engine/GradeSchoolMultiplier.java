@@ -62,4 +62,9 @@ public class GradeSchoolMultiplier extends AbstractMultiplier {
         }
         return trace.append("  Result: ").append(product).toString();
     }
+
+    @Override
+    public AbstractMultiplier clone() {
+        return new GradeSchoolMultiplier(getEngineId(), getEngineName(), getMaxDigitLimit());
+    }
 }
