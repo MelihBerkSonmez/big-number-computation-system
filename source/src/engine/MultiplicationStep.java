@@ -1,5 +1,7 @@
-package src;
-import src.enums.PaddingDirection;
+package engine;
+
+import adt.BigNaturalNumber;
+import enums.PaddingDirection;
 
 // Stores one intermediate row as display text and as a numeric value.
 public class MultiplicationStep {

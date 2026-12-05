@@ -1,6 +1,4 @@
-package src;
-
-// Our group number is 23
+package enums;// Our group number is 23
 
 public enum ExecutionPolicy {
     STEP_BUDGET_LIMIT,

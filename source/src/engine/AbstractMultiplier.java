@@ -1,10 +1,13 @@
-package src;
+package engine;
+
 import java.util.ArrayList;
-import src.enums.AlgorithmType;
+
+import adt.BigNaturalNumber;
+import enums.AlgorithmType;
 
 /**
  * Each concrete multiplier must implement generateSteps, multiply, and
- * formatTrace (from IStepTraceable).
+ * formatTrace (from engine.IStepTraceable).
  *
  * In multiply, generate the steps once, store them with setLastSteps,
  * and return their sum using sumSteps. Use the provided steps and product

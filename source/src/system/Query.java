@@ -1,7 +1,8 @@
-
-package src;
+package system;
 
 import java.util.ArrayList;
+import enums.*;
+import model.ComputationRecord;
 
 public class Query {
 
@@ -17,7 +18,6 @@ public class Query {
     }
 
     // Q1: Find the record with the largest product.
-
     public ComputationRecord findLargestProduct() {
 
         if (records.isEmpty()) {
@@ -42,7 +42,6 @@ public class Query {
     }
 
     // Q2: Find the computation with the most intermediate steps.
-
     public ComputationRecord findMostStepIntensive() {
 
         if (records.isEmpty()) {
@@ -68,7 +67,6 @@ public class Query {
     }
 
     // Q3: Calculate audit totals for Sliding Block records.
-
     public void printSlidingBlockAuditTotals() {
 
         int totalLeftZeros = 0;
@@ -92,7 +90,6 @@ public class Query {
     }
 
     // Q4: Count records and steps for both algorithms.
-
     public void printAlgorithmSummary() {
 
         int slidingBlockCount = 0;
@@ -123,7 +120,6 @@ public class Query {
     }
 
     // Execute Q1-Q4 in order.
-
     public void executeQueries() {
 
         System.out.println("========== QUERIES ==========");
@@ -155,11 +151,9 @@ public class Query {
         }
 
         // Q3
-
         printSlidingBlockAuditTotals();
 
         // Q4
-
         printAlgorithmSummary();
     }
 }

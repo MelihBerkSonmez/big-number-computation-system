@@ -1,6 +1,8 @@
-package src;
+package engine;
+
 import java.util.ArrayList;
-import src.enums.AlgorithmType;
+import adt.BigNaturalNumber;
+import enums.AlgorithmType;
 
 public class GradeSchoolMultiplier extends AbstractMultiplier {
 

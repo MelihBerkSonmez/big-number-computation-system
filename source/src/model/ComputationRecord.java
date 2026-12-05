@@ -1,6 +1,8 @@
+package model;
 
-package src;
-
+import adt.BigNaturalNumber;
+import engine.*;
+import enums.*;
 import java.util.ArrayList;
 
 public class ComputationRecord {
@@ -18,8 +20,8 @@ public class ComputationRecord {
 
     private RecordStatus status;
 
-    public ComputationRecord( int recordId, AbstractMultiplier engine,Operand firstOperand,
-            Operand secondOperand,BigNaturalNumber computedProduct,ArrayList<MultiplicationStep> steps) {
+    public ComputationRecord(int recordId, AbstractMultiplier engine, Operand firstOperand,
+                             Operand secondOperand, BigNaturalNumber computedProduct, ArrayList<MultiplicationStep> steps) {
 
         if (engine == null || firstOperand == null ||secondOperand == null || computedProduct == null ||
             steps == null) {
@@ -103,6 +105,9 @@ public class ComputationRecord {
 
     @Override
     public String toString() {
-        return "Record #" + recordId + " | Product: " + computedProduct + " | Status: " + status;
+        return "SUCCESS | Record #" + recordId
+                + " | " + engine.getAlgorithmType()
+                + " | Steps: " + steps.size()
+                + " | Product: " + computedProduct;
     }
 }
