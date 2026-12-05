@@ -34,25 +34,13 @@ public class BigMultiplicationApp {
         int groupNumber = 23;
 
         int ruleNumber = ((groupNumber - 1) % 5) + 1;
-        ExecutionPolicy policy;
-        switch (ruleNumber) {
-            case 1:
-                policy = ExecutionPolicy.STEP_BUDGET_LIMIT;
-                break;
-            case 2:
-                policy = ExecutionPolicy.ZERO_PADDING_CAP;
-                break;
-            case 3:
-                policy = ExecutionPolicy.CATEGORY_RESTRICTION;
-                break;
-            case 4:
-                policy = ExecutionPolicy.SINGLE_DIGIT_BLOCK_THRESHOLD;
-                break;
-            case 5:
-                policy = ExecutionPolicy.AUTO_DUAL_VERIFICATION;
-                break;
-            default:
-                policy = null;
+        ExecutionPolicy policy = switch (ruleNumber) {
+            case 1 -> ExecutionPolicy.STEP_BUDGET_LIMIT;
+            case 2 -> ExecutionPolicy.ZERO_PADDING_CAP;
+            case 3 -> ExecutionPolicy.CATEGORY_RESTRICTION;
+            case 4 -> ExecutionPolicy.SINGLE_DIGIT_BLOCK_THRESHOLD;
+            case 5 -> ExecutionPolicy.AUTO_DUAL_VERIFICATION;
+            default -> null;
         };
 
         MultiplicationSystem groupSpecificMultiplicationSystem = new system.MultiplicationSystem(operands, engines, policy);
